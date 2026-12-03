@@ -2,30 +2,30 @@
 {% block content %}
 <form method="post" class="bg-white rounded-2xl shadow p-6 space-y-4">
   <div>
-    <label for="url" class="block text-sm font-medium mb-1">URL longa</label>
+    <label for="url" class="block text-sm font-medium mb-1">Long URL</label>
     <input id="url" name="url" required value="{{ form.get('url', '') if error else '' }}"
-           placeholder="https://exemplo.com/um/link/bem/comprido"
+           placeholder="https://example.com/a/very/long/link"
            class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
   </div>
   <div>
-    <label for="alias" class="block text-sm font-medium mb-1">Apelido (opcional)</label>
-    <input id="alias" name="alias" value="{{ form.get('alias', '') if error else '' }}" placeholder="meu-link"
+    <label for="alias" class="block text-sm font-medium mb-1">Custom alias (optional)</label>
+    <input id="alias" name="alias" value="{{ form.get('alias', '') if error else '' }}" placeholder="my-link"
            class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
   </div>
-  <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg">Encurtar</button>
+  <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg">Shorten</button>
   {% if error %}<p class="text-rose-600 text-sm">{{ error }}</p>{% endif %}
 </form>
 
 {% if created %}
 <div class="mt-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center gap-3">
   <a id="short" href="{{ short_url(created.code) }}" class="font-mono text-emerald-800 break-all flex-1">{{ short_url(created.code) }}</a>
-  <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('short').href); this.textContent='Copiado!'"
-          class="bg-emerald-600 text-white text-sm px-3 py-1 rounded-lg">Copiar</button>
+  <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('short').href); this.textContent='Copied!'"
+          class="bg-emerald-600 text-white text-sm px-3 py-1 rounded-lg">Copy</button>
 </div>
 {% endif %}
 
 {% if links %}
-<h2 class="mt-10 mb-3 font-semibold">Links recentes</h2>
+<h2 class="mt-10 mb-3 font-semibold">Recent links</h2>
 <ul class="bg-white rounded-2xl shadow divide-y">
   {% for link in links %}
   <li class="p-4 flex items-center gap-4">
@@ -33,7 +33,7 @@
       <a href="{{ short_url(link.code) }}" class="font-mono text-indigo-700">/{{ link.code }}</a>
       <p class="text-sm text-slate-500 truncate">{{ link.url }}</p>
     </div>
-    <a href="/stats/{{ link.code }}" class="text-sm text-slate-600 hover:text-indigo-700 whitespace-nowrap">{{ link.clicks }} cliques →</a>
+    <a href="/stats/{{ link.code }}" class="text-sm text-slate-600 hover:text-indigo-700 whitespace-nowrap">{{ link.clicks }} click{{ "" if link.clicks == 1 else "s" }} →</a>
   </li>
   {% endfor %}
 </ul>

@@ -25,7 +25,7 @@ def test_custom_alias_conflict(client):
     assert create(client, alias="promo").status_code == 201
     r = create(client, alias="promo")
     assert r.status_code == 400
-    assert "uso" in r.get_json()["error"]
+    assert "taken" in r.get_json()["error"]
 
 
 def test_invalid_input(client):
@@ -45,4 +45,4 @@ def test_html_form(client):
     assert r.status_code == 200
     assert b"/pyorg" in r.data
     r = client.post("/", data={"url": "invalid"})
-    assert "URL válida" in r.get_data(as_text=True)
+    assert "valid URL" in r.get_data(as_text=True)

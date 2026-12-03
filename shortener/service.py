@@ -24,9 +24,9 @@ def normalize_url(url: str) -> str:
         url = "https://" + url
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https") or not parsed.netloc or "." not in parsed.netloc:
-        raise ValidationError("Informe uma URL válida (http ou https).")
+        raise ValidationError("Please enter a valid URL (http or https).")
     if len(url) > 2048:
-        raise ValidationError("URL muito longa.")
+        raise ValidationError("URL is too long.")
     return url
 
 
@@ -38,7 +38,7 @@ def create_link(db: sqlite3.Connection, url: str, alias: str | None = None) -> s
     url = normalize_url(url)
     if alias:
         if not ALIAS_RE.match(alias) or alias.lower() in RESERVED:
-            raise ValidationError("Apelido inválido: use 3 a 32 letras, números, '-' ou '_'.")
+            raise ValidationError("Invalid alias: use 3 to 32 letters, numbers, '-' or '_'.")
         candidates = [alias]
     else:
         candidates = [generate_code() for _ in range(5)]
@@ -50,7 +50,7 @@ def create_link(db: sqlite3.Connection, url: str, alias: str | None = None) -> s
             return get_link(db, code)
         except sqlite3.IntegrityError:
             continue  # code already exists, try the next one
-    raise ValidationError("Esse apelido já está em uso." if alias else "Tente novamente.")
+    raise ValidationError("This alias is already taken." if alias else "Please try again.")
 
 
 def get_link(db: sqlite3.Connection, code: str) -> sqlite3.Row | None:
