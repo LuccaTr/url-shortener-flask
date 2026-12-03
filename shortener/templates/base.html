@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Encurtador{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="bg-gradient-to-br from-sky-50 to-indigo-100 min-h-screen text-slate-800">
+  <main class="max-w-2xl mx-auto px-4 py-12">
+    <a href="/" class="text-3xl font-bold text-indigo-700">Encurtador de links</a>
+    <p class="text-slate-500 mb-8">Links curtos com contagem de cliques, feito com Flask + SQLite.</p>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
